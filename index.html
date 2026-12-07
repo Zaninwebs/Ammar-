@@ -361,6 +361,94 @@ form .opt{margin:0;color:var(--ink);font-size:15px}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== Neu: Premium-Ausbau ===== */
+/* Fortschrittsbalken */
+.zw-prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:70;pointer-events:none}
+/* Licht, das der Maus folgt */
+.zw-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(230,207,150,.10),rgba(201,164,92,.05) 45%,transparent);pointer-events:none;z-index:1;opacity:0;transition:opacity .6s ease;will-change:transform}
+body.zw-g .zw-glow{opacity:1}
+/* Hero mit echtem Foto */
+.hero{min-height:min(92vh,880px);display:flex;align-items:center}
+.hero>.in{width:100%;position:static}
+.hero h1,.hgrid{position:relative;z-index:2}
+.hero .pwrap{display:none}
+.hgrid{grid-template-columns:minmax(0,1fr)!important;max-width:560px}
+.hbg{position:absolute;inset:0 0 0 36%;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.35),transparent 25%,transparent 70%,var(--bg))}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block;transform:scale(1.04);animation:zwkb 24s ease-in-out infinite alternate}
+@keyframes zwkb{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.hcap{position:absolute;right:var(--gutr);bottom:22px;z-index:2;font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.hcap::before{content:"";width:26px;height:1px;background:var(--gold)}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.hero .lead{color:#C9C1B0}
+@media(max-width:900px){
+  .hero{display:block;min-height:0}
+  .hero>.in{position:relative}
+  .hbg{position:relative;inset:auto;margin:30px calc(var(--gut) * -1) 0 calc(var(--gut) * -1);aspect-ratio:4/3;-webkit-mask-image:none;mask-image:none}
+  .hbg::after{background:linear-gradient(180deg,var(--bg),transparent 18%,transparent 80%,var(--bg))}
+  .hgrid{max-width:none}
+  .hcap{position:static;margin-top:12px}
+}
+/* Leistungen mit Bildern */
+.sv-img{margin:0 0 20px;height:clamp(190px,19vw,250px);overflow:hidden;border:1px solid var(--hair);background:#14120e}
+.sv-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.03) brightness(.92);transform:scale(1.01);transition:transform 1.2s var(--ease),filter .8s var(--ease)}
+@media(hover:hover){.svc>div:hover .sv-img img{transform:scale(1.07);filter:saturate(1) contrast(1.05) brightness(1)}}
+/* Ablauf-Video */
+.ab-vid{position:relative;margin:0 0 clamp(36px,5vw,56px);height:clamp(240px,34vw,440px);overflow:hidden;border:1px solid var(--hair);background:#14120e}
+.ab-vid video,.ab-vid img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9)}
+.ab-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,8,.82),rgba(11,10,8,.15) 55%,transparent)}
+.ab-vid figcaption{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,44px);z-index:1;max-width:22ch;font:700 clamp(24px,3.2vw,40px)/1.1 'Inter',system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink)}
+.ab-vid figcaption em{font-style:normal;color:var(--gold2)}
+/* Vorher / Nachher */
+.vn{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:pan-y;--p:50%;background:#fff}
+.vn-a,.vn-b{position:absolute;inset:0}
+.vn-b{clip-path:inset(0 0 0 var(--p))}
+.vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:5}
+.vn-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold2);z-index:4;pointer-events:none;box-shadow:0 0 18px rgba(230,207,150,.6)}
+.vn-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23120E06' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.vn input:focus-visible~.vn-h::after{outline:2px solid var(--ink);outline-offset:3px}
+.vn-l{position:absolute;bottom:14px;z-index:3;font:600 12px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;pointer-events:none}
+.vn-l1{left:14px;background:#ddd;color:#333}
+.vn-l2{right:14px;background:var(--gold);color:#120E06}
+/* alte Seite */
+.vn-a{background:#f4f4f4;color:#222;font:clamp(9px,1.25vw,15px)/1.35 'Times New Roman',Times,serif;padding:2.2% 3%;overflow:hidden}
+.vn-a .oh{background:linear-gradient(#5b7fb8,#2d4f8a);color:#ff0;text-align:center;padding:1.6% 0;border:3px outset #9bb3d9;font:bold 2.3em 'Comic Sans MS','Comic Neue',cursive;text-shadow:2px 2px #000}
+.vn-a .on{display:flex;gap:2%;justify-content:center;background:#ddd;border:1px solid #999;padding:.8% 0;margin:1.2% 0;font-size:1em}
+.vn-a .on a{color:#00e;text-decoration:underline}
+.vn-a .ow{display:grid;grid-template-columns:28% 1fr;gap:2%}
+.vn-a .ob{border:1px solid #999;background:#fff;padding:3%}
+.vn-a .ob b{color:#c00}
+.vn-a .ot{text-align:center;font-size:1.6em;color:#060;font-weight:bold;margin:.4em 0}
+.vn-a .oi{height:8em;background:repeating-linear-gradient(45deg,#ccc 0 8px,#bbb 8px 16px);display:flex;align-items:center;justify-content:center;color:#666;font-size:.9em;border:1px solid #999}
+.vn-a .oc{margin-top:1.2%;text-align:center;font-size:.85em;color:#666}
+.vn-a .oc span{background:#000;color:#0f0;font-family:monospace;padding:0 4px}
+.vn-a blink{color:#f00;font-weight:bold}
+/* neue Seite */
+.vn-b{background:#0B0A08 url(img/leistung-design.jpg) center/cover;color:var(--ink);font:clamp(9px,1.2vw,15px)/1.5 'Inter',system-ui,sans-serif}
+.vn-b::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,10,8,.95) 34%,rgba(11,10,8,.55) 62%,rgba(11,10,8,.25))}
+.vn-b>*{position:relative}
+.vn-b .nn{display:flex;justify-content:flex-end;gap:3em;align-items:center;padding:2.4% 4%;border-bottom:1px solid rgba(243,238,227,.1)}
+.vn-b .nn strong{font-weight:800;letter-spacing:.14em;font-size:1.05em}
+.vn-b .nn span{display:flex;gap:2.2em;color:#cfc7b6;font-size:.9em}
+.vn-b .nh{padding:7% 5% 0;max-width:44%;margin-left:auto}
+.vn-b .nh small{color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:.8em;font-weight:600}
+.vn-b .nh h4{margin:.35em 0 .3em;font:800 3.3em/1.02 'Inter',sans-serif;letter-spacing:-.03em}
+.vn-b .nh h4 em{font-style:normal;color:var(--gold2)}
+.vn-b .nh p{color:#cfc7b6;max-width:34ch}
+.vn-b .nb{display:flex;gap:.8em;margin-top:1.4em;align-items:center;flex-wrap:wrap}
+.vn-b .nb i{font-style:normal;background:var(--gold);color:#120E06;font-weight:700;padding:.75em 1.3em}
+.vn-b .nb u{text-decoration:none;color:#e9e2d2;font-size:.92em}
+.vn-b .nb u b{color:var(--gold2)}
+@media(max-width:640px){.vn{aspect-ratio:3/4}.vn-a{font-size:10px}.vn-a .ow{grid-template-columns:1fr}.vn-a .ow .ob:first-child{display:none}.vn-b{font-size:9.5px}.vn-b .nh{max-width:62%;padding:34% 6% 0}.vn-b .nh h4{font-size:2.6em}.vn-b .nn span{display:none}.vn-b::before{background:linear-gradient(270deg,rgba(11,10,8,.96) 45%,rgba(11,10,8,.6))}}
+/* Einblenden beim Scrollen */
+.rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+/* 3D-Neigung der Projekte */
+.work .proj{transform-style:preserve-3d;will-change:transform}
+.work .proj.tilt{transition:transform .12s linear,border-color .3s var(--ease)}
+.work .proj:not(.tilt){transition:transform .7s var(--ease),border-color .3s var(--ease)}
+@media(prefers-reduced-motion:reduce){.hbg img{animation:none}.rv{opacity:1;transform:none}.zw-glow{display:none}}
 </style>
 
 <header>
@@ -407,6 +495,8 @@ form .opt{margin:0;color:var(--ink);font-size:15px}
         <p class="cap">Namen anklicken, um die Seite zu öffnen</p>
       </div>
     </div>
+    <div class="hbg" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/hero-arbeitsplatz-handy.jpg"><img src="img/hero-arbeitsplatz.jpg" alt="" width="2200" height="1244" fetchpriority="high"></picture></div>
+    <p class="hcap">Ihre Seite, so wie Ihre Kunden sie sehen</p>
   </div>
 </section>
 
@@ -426,6 +516,30 @@ form .opt{margin:0;color:var(--ink);font-size:15px}
       <p>Eine schöne Website allein reicht nicht. Meine Seiten sind keine Deko, sondern sollen Ihrem Geschäft neue Kunden bringen. Ich baue Seiten, die bei Google gefunden werden, auf dem Handy perfekt funktionieren und Besucher zum Anrufen, Buchen oder Vorbeikommen bringen. Dazu helfe ich Ihnen, mehr Google-Bewertungen zu sammeln.</p>
       <p class="trio">Mehr Sichtbarkeit. Mehr Vertrauen. <em>Mehr Kunden.</em></p>
       <div class="proof"><span>Echtes Ergebnis</span><p>Ein neuer Kunde ist in einen Laden gekommen, weil er ihn über die Webseite gefunden hat, die ich gebaut habe. Genau dafür baue ich Webseiten: damit Geschäfte vor Ort mehr Kunden gewinnen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vorher-nachher">
+  <div class="in">
+    <div class="sh"><h2>Vorher. Nachher.</h2><p>Ziehen Sie den Regler und sehen Sie selbst, was ein moderner Auftritt aus demselben Geschäft macht.</p></div>
+    <div class="vn" id="vn">
+      <div class="vn-a" aria-hidden="true">
+        <div class="oh">Friseur Mustermann</div>
+        <div class="on"><a>Startseite</a> | <a>Über uns</a> | <a>Preise</a> | <a>Gästebuch</a> | <a>Links</a></div>
+        <div class="ow">
+          <div class="ob"><b>NEU!!!</b><br>Jetzt auch mit Strähnchen!<br><br>Öffnungszeiten:<br>Mo–Fr 9–18 Uhr<br>Sa 9–13 Uhr<br><br><a style="color:#00e;text-decoration:underline">E-Mail schreiben</a></div>
+          <div class="ob"><div class="ot">Herzlich Willkommen auf unserer Homepage!!!</div><div class="oi">[ Bild wird geladen … ]</div><p>Hier finden Sie alle Informationen über unseren Salon. Diese Seite wird gerade überarbeitet. <blink>Bitte haben Sie Geduld!</blink></p></div>
+        </div>
+        <div class="oc">Sie sind Besucher Nr. <span>004711</span> · Letzte Aktualisierung: 12.03.2011 · Optimiert für 800×600</div>
+      </div>
+      <div class="vn-b" aria-hidden="true">
+        <div class="nn"><strong>MUSTERMANN</strong><span>Leistungen · Preise · Team · Kontakt</span></div>
+        <div class="nh"><small>Friseur in der Altstadt</small><h4>Ihr neuer <em>Lieblingsschnitt.</em></h4><p>Moderne Schnitte, ehrliche Beratung und Termine in Sekunden online gebucht.</p><div class="nb"><i>Termin buchen</i><u><b>★ 4,9</b> · 128 Google-Bewertungen</u></div></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Vorher-Nachher-Vergleich verschieben">
+      <span class="vn-h" aria-hidden="true"></span>
+      <span class="vn-l vn-l1">Vorher</span><span class="vn-l vn-l2">Nachher</span>
     </div>
   </div>
 </section>
@@ -465,12 +579,12 @@ form .opt{margin:0;color:var(--ink);font-size:15px}
   <div class="in">
     <div class="sh"><h2>Was ich für Sie mache</h2><p>Von der ersten Idee bis zur laufenden Seite, und auch danach.</p></div>
     <div class="svc">
-      <div><h3>Webseite erstellen <span>Einmalig</span></h3><p>Ich baue Ihre Webseite komplett neu, von der Idee bis zur fertigen, laufenden Seite.</p><p class="x">Preis nach Umfang, vorher gemeinsam besprochen.</p></div>
-      <div><h3>Individuelles Design</h3><p>Ihre Seite sieht aus wie Ihr Geschäft: mit Ihren Farben, Ihrem Stil und dem, was Ihre Kunden sehen sollen.</p></div>
-      <div><h3>Fürs Handy gebaut</h3><p>Die meisten Kunden schauen mit dem Smartphone. Darum ist Ihre Seite dort schnell und gut bedienbar.</p></div>
-      <div><h3>Gut auffindbar</h3><p>Saubere Technik und klare Inhalte, damit Kunden Ihr Geschäft bei Google leichter finden.</p></div>
-      <div><h3>Sauberer Livegang</h3><p>Ich kümmere mich darum, dass Ihre Seite ordentlich online geht. Um Technik müssen Sie sich nicht kümmern.</p></div>
-      <div><h3>Betreuung <span>Laufend</span></h3><p>Neue Fotos, Texte, Angebote oder ein anderes Design: ich übernehme das für Sie.</p><p class="x">Monatliche Pauschale nach tatsächlichem Aufwand.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-erstellen.jpg" alt="Handskizze eines Seitenaufbaus im Notizbuch" loading="lazy" width="1000" height="747"></figure><h3>Webseite erstellen <span>Einmalig</span></h3><p>Ich baue Ihre Webseite komplett neu, von der Idee bis zur fertigen, laufenden Seite.</p><p class="x">Preis nach Umfang, vorher gemeinsam besprochen.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-design.jpg" alt="Fotos und Farbmuster auf der Theke eines Friseursalons" loading="lazy" width="1000" height="747"></figure><h3>Individuelles Design</h3><p>Ihre Seite sieht aus wie Ihr Geschäft: mit Ihren Farben, Ihrem Stil und dem, was Ihre Kunden sehen sollen.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-handy.jpg" alt="Hand mit Smartphone in einem Café" loading="lazy" width="1000" height="747"></figure><h3>Fürs Handy gebaut</h3><p>Die meisten Kunden schauen mit dem Smartphone. Darum ist Ihre Seite dort schnell und gut bedienbar.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-auffindbar.jpg" alt="Person schaut in der Fußgängerzone auf die Karte im Handy" loading="lazy" width="1000" height="747"></figure><h3>Gut auffindbar</h3><p>Saubere Technik und klare Inhalte, damit Kunden Ihr Geschäft bei Google leichter finden.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-livegang.jpg" alt="Händedruck über der Ladentheke neben einem Laptop" loading="lazy" width="1000" height="747"></figure><h3>Sauberer Livegang</h3><p>Ich kümmere mich darum, dass Ihre Seite ordentlich online geht. Um Technik müssen Sie sich nicht kümmern.</p></div>
+      <div><figure class="sv-img"><img src="img/leistung-betreuung.jpg" alt="Arbeit am Laptop am Abend bei Schreibtischlampe" loading="lazy" width="1000" height="747"></figure><h3>Betreuung <span>Laufend</span></h3><p>Neue Fotos, Texte, Angebote oder ein anderes Design: ich übernehme das für Sie.</p><p class="x">Monatliche Pauschale nach tatsächlichem Aufwand.</p></div>
     </div>
   </div>
 </section>
@@ -478,6 +592,7 @@ form .opt{margin:0;color:var(--ink);font-size:15px}
 <section class="band" id="ablauf">
   <div class="in">
     <div class="sh"><h2>So läuft es ab</h2><p>Vier Schritte, ein Ansprechpartner.</p></div>
+    <figure class="ab-vid"><video id="ab-video" muted loop playsinline preload="none" poster="img/ablauf-skizze.jpg" aria-hidden="true"><source src="img/ablauf-skizze.mp4" type="video/mp4"></video><figcaption>Jede Seite beginnt mit <em>Papier und Bleistift.</em></figcaption></figure>
     <ol class="steps">
       <li><b>Kurzes Gespräch</b><p>Ich komme vorbei, wir sprechen darüber, was Ihre Webseite können soll.</p><small><span>Sie bekommen:</span> einen klaren Plan</small></li>
       <li><b>Ich baue die Seite</b><p>Meist steht innerhalb weniger Tage ein erster Entwurf.</p><small><span>Sie bekommen:</span> eine Vorschau</small></li>
@@ -700,6 +815,47 @@ if(tf)tf.addEventListener('submit',e=>{e.preventDefault();const st=$('t-status')
   const d=day.value?new Date(day.value+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}):'flexibel';
   const w=(tf.querySelector('input[name="t-way"]:checked')||{}).value||'Telefon';
   mail('Terminanfrage'+(n?' – '+n:''),'Name: '+n+'\nWunschtag: '+d+'\nUhrzeit: '+$('t-time').value+'\nGespräch: '+w+'\nTelefon: '+p);st.textContent=done;});
+})();
+</script>
+<div class="zw-prog" id="zw-prog" aria-hidden="true"></div>
+<div class="zw-glow" id="zw-glow" aria-hidden="true"></div>
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* Fortschrittsbalken + leichte Parallaxe im Hero */
+const prog=document.getElementById('zw-prog'),hbg=document.querySelector('.hbg');
+let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+  if(hbg&&!reduce&&innerWidth>900&&scrollY<innerHeight*1.2)hbg.style.transform='translate3d(0,'+(scrollY*.18)+'px,0)';});};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* Vorher / Nachher */
+const vn=document.getElementById('vn');
+if(vn){const r=vn.querySelector('input');const set=v=>vn.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));const base=innerWidth<=640?36:50;set(base);r.value=base;
+  if(!reduce){let shown=false;new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!shown){shown=true;o.disconnect();
+    let t0=null;const run=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/2200);const v=base+Math.sin(k*Math.PI*2)*24*(1-k);set(v);r.value=v;if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run);}})},{threshold:.5}).observe(vn);}}
+/* Ablauf-Video nur abspielen, wenn sichtbar */
+const v=document.getElementById('ab-video');
+if(v&&!reduce){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.2}).observe(v);}
+if(reduce)return;
+/* Einblenden beim Scrollen */
+const groups=['.pill3>div','.intro>div','.sh','.work .proj','.svc>div','.ab-vid','.steps li','.figs>div','.price>div','.vn','#seiten-check .in>*','#termin .in>*','#wunschseite .sh','.about','#faq .in>*','footer .in>*'];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.closest('.hero'))return;el.classList.add('rv');el.style.setProperty('--d',(i%3)*0.09+'s');io.observe(el)}));
+/* Zahlen zählen hoch */
+document.querySelectorAll('.figs b').forEach(b=>{const m=b.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m)return;const end=+m[2];if(!end){return}
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();let t0=null;const run=t=>{if(!t0)t0=t;const k=Math.min(1,(t-t0)/1400),ease=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(end*ease)+m[3];if(k<1)requestAnimationFrame(run)};b.textContent=m[1]+'0'+m[3];requestAnimationFrame(run)}),{threshold:.6}).observe(b)});
+if(!fine)return;
+/* Licht folgt der Maus */
+const g=document.getElementById('zw-glow');let gx=innerWidth/2,gy=innerHeight/2,cx=gx,cy=gy,run=false;
+const loop=()=>{cx+=(gx-cx)*.12;cy+=(gy-cy)*.12;g.style.transform='translate3d('+cx+'px,'+cy+'px,0)';if(Math.abs(gx-cx)+Math.abs(gy-cy)>.5)requestAnimationFrame(loop);else run=false};
+addEventListener('pointermove',e=>{gx=e.clientX;gy=e.clientY;document.body.classList.add('zw-g');if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+document.addEventListener('pointerleave',()=>document.body.classList.remove('zw-g'));
+/* Projekte neigen sich dreidimensional */
+document.querySelectorAll('.work .proj').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateZ(0)'});
+  c.addEventListener('pointerleave',()=>{c.classList.remove('tilt');c.style.transform=''});});
 })();
 </script>
 </body></html>
