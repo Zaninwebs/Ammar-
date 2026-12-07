@@ -1,0 +1,5 @@
+/* Schriften liegen direkt auf der Webseite: keine Verbindung zu Google (Datenschutz). Lizenz: SIL Open Font License 1.1 */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(oswald-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(oswald-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(instrument-serif-latin-400-italic.woff2) format('woff2')}
