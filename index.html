@@ -613,8 +613,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
         <p>Eine animierte Webseite im Route-66-Stil, die den Charakter des Salons zeigt.</p>
         <span class="go">Live ansehen <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </a>
-      <a class="proj" href="https://art-of-hair-by-simyan.de" target="_blank" rel="noopener noreferrer">
-        <div class="mat"><div class="bar"><b></b><b></b><b></b><span class="url">art-of-hair-by-simyan.de</span></div><div class="shot aoh"><div class="sl"><small>By Simyan</small><strong>ART OF HAIR</strong><em>Friseurladen · Termine · Preise</em></div><div class="pm"><img src="img/art-of-hair.jpg" alt="Startseite von art-of-hair-by-simyan.de auf dem Handy" loading="lazy" width="400" height="682"></div></div></div>
+      <a class="proj" href="https://art-of-hair-by-simyan.netlify.app" target="_blank" rel="noopener noreferrer">
+        <div class="mat"><div class="bar"><b></b><b></b><b></b><span class="url">art-of-hair-by-simyan.netlify.app</span></div><div class="shot aoh"><div class="sl"><small>By Simyan</small><strong>ART OF HAIR</strong><em>Friseurladen · Termine · Preise</em></div><div class="pm"><img src="img/art-of-hair.jpg" alt="Startseite von Art of Hair by Simyan auf dem Handy" loading="lazy" width="400" height="682"></div></div></div>
         <div class="tags"><span class="tg">Individuell</span><span>Friseur</span></div>
         <h3 class="pt">Art of Hair by Simyan</h3>
         <p>Ein eleganter Auftritt für den Friseurladen, schlicht und hochwertig.</p>
@@ -805,7 +805,7 @@ const $=id=>document.getElementById(id);
 /* rotating demo */
 const demos=[
   {url:'friseur-route-66.de',name:'ROUTE 66',sub:'Friseursalon · Live',href:'https://friseur-route-66.de'},
-  {url:'art-of-hair-by-simyan.de',name:'ART OF HAIR',sub:'Friseurladen · Live',href:'https://art-of-hair-by-simyan.de'}
+  {url:'art-of-hair-by-simyan.netlify.app',name:'ART OF HAIR',sub:'Friseurladen · Live',href:'https://art-of-hair-by-simyan.netlify.app'}
 ];
 let ti=0;
 if(!reduce){setInterval(()=>{if(document.hidden)return;ti=(ti+1)%2;const d=demos[ti];$('piece').dataset.t=ti;$('demo-url').textContent=d.url;$('demo-name').textContent=d.name;$('demo-sub').textContent=d.sub;$('demo-link').href=d.href;},4500);}
