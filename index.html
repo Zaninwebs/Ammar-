@@ -414,8 +414,6 @@ body.zw-g .zw-glow{opacity:1}
 .ab-vid figcaption em{font-style:normal;color:var(--gold2)}
 /* Vorher / Nachher */
 .vn{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:pan-y;--p:50%;background:#fff}
-.vn-a,.vn-b{position:absolute;inset:0}
-.vn-b{clip-path:inset(0 0 0 var(--p))}
 .vn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:5}
 .vn-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--gold2);z-index:4;pointer-events:none;box-shadow:0 0 18px rgba(230,207,150,.6)}
 .vn-h::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23120E06' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 24px rgba(0,0,0,.5)}
@@ -423,36 +421,116 @@ body.zw-g .zw-glow{opacity:1}
 .vn-l{position:absolute;bottom:14px;z-index:3;font:600 12px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;pointer-events:none}
 .vn-l1{left:14px;background:#ddd;color:#333}
 .vn-l2{right:14px;background:var(--gold);color:#120E06}
+/* Vorher-Nachher, neu */
+.vn{font-size:clamp(7.5px,1.02vw,14px);background:#0B0A08}
+.vn-a,.vn-b{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+/* Vorher: alter Internet Explorer */
+.vn-a{background:#d4d0c8;color:#000}
+.vn-a,.vn-a *{font-family:Tahoma,'Segoe UI',Verdana,Arial,sans-serif!important}
+.ie{flex:none;height:5.4em;display:flex;flex-direction:column;border-bottom:1px solid #808080}
+.ie-t{height:1.9em;display:flex;align-items:center;gap:.25em;padding:0 .3em;background:linear-gradient(180deg,#0a5ad8,#0346c5 45%,#0a3fb0);color:#fff;font-weight:bold;font-size:1em}
+.ie-t span{flex:1;display:flex;align-items:center;gap:.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 1px #0a246a}
+.ie-t span i{width:1.1em;height:1.1em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3ff,#1a6ad8);flex:none}
+.ie-t b{width:1.5em;height:1.35em;display:grid;place-items:center;background:linear-gradient(#5b8ff0,#2a62d6);border:1px solid #fff;border-radius:3px;font-size:.85em;line-height:1}
+.ie-t b.x{background:linear-gradient(#e8836b,#c4401f)}
+.ie-m{height:1.5em;display:flex;align-items:center;padding:0 .6em;font-size:.95em;border-bottom:1px solid #fff}
+.ie-a{flex:1;display:flex;align-items:center;gap:.5em;padding:0 .6em;font-size:.95em;color:#444}
+.ie-a span{flex:1;background:#fff;border:1px solid #7f9db9;padding:.1em .4em;color:#000;white-space:nowrap;overflow:hidden}
+.ie-a em{font-style:normal;padding:.1em .5em;border:1px solid #888;background:#ece9d8}
+.op{flex:1;min-height:0;overflow:hidden;padding:1.4em 3.2%;background:#e9f2ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23dbe8fb'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23dbe8fb'/%3E%3C/svg%3E");color:#222}
+.op,.op *{font-family:'Times New Roman',Times,serif!important}
+.vn-a .oh{text-align:center;padding:.35em 0;font-weight:bold;font-size:2.5em;color:#ff0;text-shadow:2px 2px 0 #c00,4px 4px 0 #000;background:linear-gradient(#6d8fd0,#2d4f8a);border:3px outset #a9bfe6;font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive!important}
+.oq{overflow:hidden;white-space:nowrap;background:#000;color:#0f0;font-size:1em;padding:.2em 0;margin-top:.5em;border:2px inset #888}
+.oq span{display:inline-block;padding-left:100%;animation:vnq 16s linear infinite;font-family:'Courier New',monospace!important}
+@keyframes vnq{to{transform:translateX(-100%)}}
+.vn-a .on{display:flex;justify-content:center;gap:.4em;margin:.6em 0}
+.vn-a .on a{padding:.2em .9em;background:#d4d0c8;border:2px outset #fff;color:#00e;text-decoration:underline;font-size:1em}
+.vn-a .ow{display:grid;grid-template-columns:27% 1fr;gap:2%}
+.vn-a .ob{border:2px ridge #999;background:#fff;padding:.8em 1em;font-size:1.05em;line-height:1.3}
+.vn-a .neu{color:#c00;font-size:1.15em}
+.vn-a table{border-collapse:collapse;margin:.7em 0;width:100%;font-size:.95em}
+.vn-a th{background:#ffc;border:1px solid #999;padding:.15em}
+.vn-a td{border:1px solid #999;padding:.15em .3em}
+.vn-a .ml{color:#00e;text-decoration:underline}
+.vn-a .bau{margin-top:.8em;text-align:center;font-weight:bold;font-size:.85em;padding:.35em 0;color:#000;background:repeating-linear-gradient(45deg,#fc0 0 8px,#111 8px 16px);text-shadow:0 0 3px #fff,0 0 3px #fff}
+.vn-a .ot{text-align:center;font-size:1.65em;color:#060;font-weight:bold;margin:.1em 0 .5em}
+.vn-a .oi{display:grid;grid-template-columns:44% 1fr;gap:1em;align-items:start}
+.vn-a .oi img{width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;border:3px ridge #c0c0c0;filter:saturate(1.7) contrast(1.15) brightness(1.08)}
+.vn-a .oi p{margin:0}
+.vn-a .gd{color:#f00;font-weight:bold;animation:vnb 1.1s steps(1) infinite}
+@keyframes vnb{50%{opacity:0}}
+.vn-a .oc{margin-top:.8em;text-align:center;font-size:.85em;color:#555}
+.vn-a .oc span{background:#000;color:#0f0;padding:0 .3em;font-family:'Courier New',monospace!important}
+/* Nachher: moderne Seite */
+.vn-b{clip-path:inset(0 0 0 var(--p));background:#0B0A08}
+.vn-b,.vn-b *{font-family:'Inter',system-ui,sans-serif}
+.br{flex:none;height:5.4em;display:flex;flex-direction:column;background:#17150f;border-bottom:1px solid rgba(243,238,227,.08)}
+.br-t{height:2.3em;display:flex;align-items:center;gap:.45em;padding:0 1em;color:#b8b0a0;font-size:.95em}
+.br-t i{width:.8em;height:.8em;border-radius:50%;background:#3a3529}
+.br-t span{margin-left:1.2em;padding:.45em 1.2em;background:#211e17;border-radius:.6em .6em 0 0;color:#e9e2d2}
+.br-a{flex:1;display:flex;align-items:center;padding:0 1em .3em;background:#211e17}
+.br-a span{display:flex;align-items:center;gap:.5em;width:100%;padding:.4em 1em;border-radius:99px;background:#0f0e0b;color:#cfc7b6;font-size:.95em}
+.br-a svg{width:1em;height:1em;fill:none;stroke:#9bc59d;stroke-width:2}
+.np{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#0B0A08 url(img/vn-salon.jpg) 30% center/cover;color:#F3EEE3}
+.np::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,10,8,.94) 30%,rgba(11,10,8,.55) 58%,rgba(11,10,8,.12) 85%),linear-gradient(0deg,rgba(11,10,8,.65),transparent 35%)}
+.np>*{position:relative}
+.vn-b .nn{display:flex;align-items:center;gap:2.2em;padding:1.5em 4%;border-bottom:1px solid rgba(243,238,227,.09);font-size:.95em;color:#cfc7b6}
+.vn-b .nn strong{margin-right:auto;display:flex;align-items:baseline;gap:.6em;color:#F3EEE3;font-weight:400}
+.vn-b .nn strong em{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-size:1.9em;line-height:1}
+.vn-b .nn strong small{font-size:.72em;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.vn-b .nn>i{font-style:normal;padding:.6em 1.2em;border:1px solid var(--gold);color:var(--gold2);font-weight:600}
+.vn-b .nh{width:43%;margin-left:auto;padding:3.6% 5% 0 0}
+.vn-b .nh small{color:var(--gold2);letter-spacing:.16em;text-transform:uppercase;font-size:.82em;font-weight:600}
+.vn-b .nh h4{margin:.4em 0 .35em;font-weight:800;font-size:3.5em;line-height:1;letter-spacing:-.035em}
+.vn-b .nh h4 em{display:block;font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.01em;color:var(--gold2)}
+.vn-b .nh p{color:#cfc7b6;font-size:1.08em;line-height:1.55;max-width:32ch;margin:0}
+.vn-b .nb{display:flex;gap:.7em;margin-top:1.5em}
+.vn-b .nb i{font-style:normal;font-weight:700;padding:.85em 1.5em;background:linear-gradient(135deg,#E6CF96,#C9A45C 55%,#A9873F);color:#120E06}
+.vn-b .nb u{text-decoration:none;font-weight:600;padding:.85em 1.4em;border:1px solid rgba(243,238,227,.28)}
+.vn-b .nr{margin-top:1.2em;font-size:.95em;color:#e9e2d2}
+.vn-b .nr b{color:var(--gold2);letter-spacing:.08em;margin-right:.3em}
+.vn-b .nk{width:43%;margin:auto 5% 8% auto;padding-top:1.2em;display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+.vn-b .nk div{padding:.9em 1em;background:rgba(23,21,15,.72);border:1px solid rgba(201,164,92,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vn-b .nk small{display:block;color:#b8b0a0;font-size:.85em}
+.vn-b .nk b{display:block;margin-top:.2em;font-size:1.3em;font-weight:700;color:#F3EEE3}
+.vn-b .ns{position:absolute;left:4%;bottom:8%;display:flex;align-items:center;gap:.6em;padding:.75em 1.2em;background:rgba(23,21,15,.78);border:1px solid rgba(243,238,227,.14);border-radius:99px;font-weight:600;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vn-b .ns i{width:.65em;height:.65em;border-radius:50%;background:#6fcf7c;box-shadow:0 0 0 .3em rgba(111,207,124,.18)}
+.vn-l{font-size:11px}
+/* Vergleich darunter */
+.vn-x{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:28px}
+.vn-x h3{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.vn-x .y h3{color:var(--gold2)}
+.vn-x ul{list-style:none;margin:0;padding:0}
+.vn-x li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--hair);color:var(--mute);font-size:15.5px}
+.vn-x li::before{content:"✕";flex:none;width:1.2em;color:#8a5a4e;font-weight:700}
+.vn-x .y li{color:var(--ink)}
+.vn-x .y li::before{content:"✓";color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){.oq span{animation:none;padding-left:0}.vn-a .gd{animation:none}}
+@media(max-width:640px){
+  .vn{aspect-ratio:3/4;font-size:8px}
+  .ie-m{display:none}.ie,.br{height:4em}
+  .op{padding:1em 4%}
+  .vn-a .oh{font-size:2em}
+  .vn-a .on{flex-wrap:wrap}
+  .vn-a .ow{grid-template-columns:1fr}
+  .vn-a .oi{grid-template-columns:1fr}
+  .vn-a .os table,.vn-a .os .bau{display:none}
+  .np{background-position:20% center}
+  .np::before{background:linear-gradient(270deg,rgba(11,10,8,.95) 50%,rgba(11,10,8,.55)),linear-gradient(0deg,rgba(11,10,8,.7),transparent 40%)}
+  .vn-b .nn{padding:1.3em 5%}.vn-b .nn span,.vn-b .nn>i{display:none}
+  .vn-b .nh{width:60%;padding:14% 6% 0 0}
+  .vn-b .nh h4{font-size:3em}
+  .vn-b .nb{flex-direction:column;align-items:flex-start}
+  .vn-b .nk{width:52%;margin:auto 6% 16% auto;grid-template-columns:1fr}
+  .vn-b .nk div:nth-child(3){display:none}
+  .vn-b .ns{display:none}
+  .vn-l{font-size:9.5px;padding:4px 7px;bottom:10px}.vn-l1{left:10px}.vn-l2{right:10px}
+  .vn-b .nk{margin-bottom:12%}
+  .vn-x{grid-template-columns:1fr}
+}
+
 /* alte Seite */
-.vn-a{background:#f4f4f4;color:#222;font:clamp(9px,1.25vw,15px)/1.35 'Times New Roman',Times,serif;padding:2.2% 3%;overflow:hidden}
-.vn-a .oh{background:linear-gradient(#5b7fb8,#2d4f8a);color:#ff0;text-align:center;padding:1.6% 0;border:3px outset #9bb3d9;font:bold 2.3em 'Comic Sans MS','Comic Neue',cursive;text-shadow:2px 2px #000}
-.vn-a .on{display:flex;gap:2%;justify-content:center;background:#ddd;border:1px solid #999;padding:.8% 0;margin:1.2% 0;font-size:1em}
-.vn-a .on a{color:#00e;text-decoration:underline}
-.vn-a .ow{display:grid;grid-template-columns:28% 1fr;gap:2%}
-.vn-a .ob{border:1px solid #999;background:#fff;padding:3%}
-.vn-a .ob b{color:#c00}
-.vn-a .ot{text-align:center;font-size:1.6em;color:#060;font-weight:bold;margin:.4em 0}
-.vn-a .oi{height:8em;background:repeating-linear-gradient(45deg,#ccc 0 8px,#bbb 8px 16px);display:flex;align-items:center;justify-content:center;color:#666;font-size:.9em;border:1px solid #999}
-.vn-a .oc{margin-top:1.2%;text-align:center;font-size:.85em;color:#666}
-.vn-a .oc span{background:#000;color:#0f0;font-family:monospace;padding:0 4px}
-.vn-a blink{color:#f00;font-weight:bold}
 /* neue Seite */
-.vn-b{background:#0B0A08 url(img/leistung-design.jpg) center/cover;color:var(--ink);font:clamp(9px,1.2vw,15px)/1.5 'Inter',system-ui,sans-serif}
-.vn-b::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,10,8,.95) 34%,rgba(11,10,8,.55) 62%,rgba(11,10,8,.25))}
-.vn-b>*{position:relative}
-.vn-b .nn{display:flex;justify-content:flex-end;gap:3em;align-items:center;padding:2.4% 4%;border-bottom:1px solid rgba(243,238,227,.1)}
-.vn-b .nn strong{font-weight:800;letter-spacing:.14em;font-size:1.05em}
-.vn-b .nn span{display:flex;gap:2.2em;color:#cfc7b6;font-size:.9em}
-.vn-b .nh{padding:7% 5% 0;max-width:44%;margin-left:auto}
-.vn-b .nh small{color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:.8em;font-weight:600}
-.vn-b .nh h4{margin:.35em 0 .3em;font:800 3.3em/1.02 'Inter',sans-serif;letter-spacing:-.03em}
-.vn-b .nh h4 em{font-style:normal;color:var(--gold2)}
-.vn-b .nh p{color:#cfc7b6;max-width:34ch}
-.vn-b .nb{display:flex;gap:.8em;margin-top:1.4em;align-items:center;flex-wrap:wrap}
-.vn-b .nb i{font-style:normal;background:var(--gold);color:#120E06;font-weight:700;padding:.75em 1.3em}
-.vn-b .nb u{text-decoration:none;color:#e9e2d2;font-size:.92em}
-.vn-b .nb u b{color:var(--gold2)}
-@media(max-width:640px){.vn{aspect-ratio:3/4}.vn-a{font-size:10px}.vn-a .ow{grid-template-columns:1fr}.vn-a .ow .ob:first-child{display:none}.vn-b{font-size:9.5px}.vn-b .nh{max-width:62%;padding:34% 6% 0}.vn-b .nh h4{font-size:2.6em}.vn-b .nn span{display:none}.vn-b::before{background:linear-gradient(270deg,rgba(11,10,8,.96) 45%,rgba(11,10,8,.6))}}
 /* Einblenden beim Scrollen */
 .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.on{opacity:1;transform:none}
@@ -485,9 +563,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
 .hbg{animation:zwfade 1.8s ease .1s both}
 @keyframes zwfade{from{opacity:0}to{opacity:1}}
 /* Alte Seite im Vergleich bleibt altmodisch */
-.vn-a,.vn-a *{font-family:'Times New Roman',Times,serif!important}
-.vn-a .oh{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive!important}
-.vn-a .oc span{font-family:monospace!important}
 /* Neue Fußzeile */
 .fz{margin-top:clamp(56px,8vw,96px)}
 .fz-in{border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)}
@@ -594,21 +669,55 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
     <div class="sh"><h2>Vorher. <em>Nachher.</em></h2><p>Ziehen Sie den Regler und sehen Sie selbst, was ein moderner Auftritt aus demselben Geschäft macht.</p></div>
     <div class="vn" id="vn">
       <div class="vn-a" aria-hidden="true">
-        <div class="oh">Friseur Mustermann</div>
-        <div class="on"><a>Startseite</a> | <a>Über uns</a> | <a>Preise</a> | <a>Gästebuch</a> | <a>Links</a></div>
-        <div class="ow">
-          <div class="ob"><b>NEU!!!</b><br>Jetzt auch mit Strähnchen!<br><br>Öffnungszeiten:<br>Mo–Fr 9–18 Uhr<br>Sa 9–13 Uhr<br><br><a style="color:#00e;text-decoration:underline">E-Mail schreiben</a></div>
-          <div class="ob"><div class="ot">Herzlich Willkommen auf unserer Homepage!!!</div><div class="oi">[ Bild wird geladen … ]</div><p>Hier finden Sie alle Informationen über unseren Salon. Diese Seite wird gerade überarbeitet. <blink>Bitte haben Sie Geduld!</blink></p></div>
+        <div class="ie">
+          <div class="ie-t"><span><i></i>Friseur Mustermann - Microsoft Internet Explorer</span><b>_</b><b>□</b><b class="x">×</b></div>
+          <div class="ie-m">Datei&nbsp;&nbsp; Bearbeiten&nbsp;&nbsp; Ansicht&nbsp;&nbsp; Favoriten&nbsp;&nbsp; Extras&nbsp;&nbsp; ?</div>
+          <div class="ie-a">Adresse <span>http://www.friseur-mustermann.de/index.htm</span><em>Wechseln zu</em></div>
         </div>
-        <div class="oc">Sie sind Besucher Nr. <span>004711</span> · Letzte Aktualisierung: 12.03.2011 · Optimiert für 800×600</div>
+        <div class="op">
+          <div class="oh">~*~ Friseur Mustermann ~*~</div>
+          <div class="oq"><span>+++ Herzlich Willkommen +++ NEU: Jetzt auch Strähnchen +++ Betriebsferien vom 01.08. bis 15.08. +++ Termine nur telefonisch +++</span></div>
+          <div class="on"><a>Startseite</a><a>Über uns</a><a>Preise</a><a>Gästebuch</a><a>Links</a></div>
+          <div class="ow">
+            <div class="ob os">
+              <b class="neu">NEU!!!</b><br>Jetzt auch mit Strähnchen!
+              <table><tr><th colspan="2">Öffnungszeiten</th></tr><tr><td>Mo–Fr</td><td>9–18 Uhr</td></tr><tr><td>Sa</td><td>9–13 Uhr</td></tr></table>
+              <a class="ml">E-Mail schreiben</a>
+              <div class="bau">Seite im Aufbau</div>
+            </div>
+            <div class="ob">
+              <div class="ot">Herzlich Willkommen auf unserer Homepage!!!</div>
+              <div class="oi"><img src="img/vn-alt.jpg" alt="" width="96" height="54"><p>Hier finden Sie alle Informationen über unseren Salon. Preise auf Anfrage.<br><br>Termine bitte telefonisch unter <u>0221 / 12 34 56</u>.<br><br><span class="gd">Bitte haben Sie Geduld, die Seite wird gerade überarbeitet!</span></p></div>
+            </div>
+          </div>
+          <div class="oc">Sie sind Besucher Nr. <span>004711</span> · Letzte Aktualisierung: 12.03.2011 · Optimiert für Internet Explorer 6 bei 800×600</div>
+        </div>
       </div>
       <div class="vn-b" aria-hidden="true">
-        <div class="nn"><strong>MUSTERMANN</strong><span>Leistungen · Preise · Team · Kontakt</span></div>
-        <div class="nh"><small>Friseur in der Altstadt</small><h4>Ihr neuer <em>Lieblingsschnitt.</em></h4><p>Moderne Schnitte, ehrliche Beratung und Termine in Sekunden online gebucht.</p><div class="nb"><i>Termin buchen</i><u><b>★ 4,9</b> · 128 Google-Bewertungen</u></div></div>
+        <div class="br">
+          <div class="br-t"><i></i><i></i><i></i><span>Mustermann · Ihr Friseur</span></div>
+          <div class="br-a"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>mustermann-friseur.de</span></div>
+        </div>
+        <div class="np">
+          <div class="nn"><strong><em>Mustermann</em><small>Friseur</small></strong><span>Leistungen</span><span>Preise</span><span>Team</span><span>Kontakt</span><i>Termin buchen</i></div>
+          <div class="nh">
+            <small>Friseur in der Altstadt · seit 2009</small>
+            <h4>Ihr neuer <em>Lieblingsschnitt.</em></h4>
+            <p>Moderne Schnitte, ehrliche Beratung und Termine in Sekunden online gebucht.</p>
+            <div class="nb"><i>Termin buchen</i><u>Preise ansehen</u></div>
+            <div class="nr"><b>★★★★★</b> 4,9 · 128 Google-Bewertungen</div>
+          </div>
+          <div class="nk"><div><small>Damenschnitt</small><b>ab 39 €</b></div><div><small>Herrenschnitt</small><b>ab 25 €</b></div><div><small>Farbe</small><b>ab 59 €</b></div></div>
+          <div class="ns"><i></i>Heute geöffnet bis 19 Uhr</div>
+        </div>
       </div>
       <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Vorher-Nachher-Vergleich verschieben">
       <span class="vn-h" aria-hidden="true"></span>
       <span class="vn-l vn-l1">Vorher</span><span class="vn-l vn-l2">Nachher</span>
+    </div>
+    <div class="vn-x">
+      <div><h3>Vorher</h3><ul><li>Auf dem Handy kaum lesbar</li><li>Termine nur per Telefon</li><li>Wirkt veraltet und unsicher</li></ul></div>
+      <div class="y"><h3>Nachher</h3><ul><li>Perfekt auf jedem Handy</li><li>Termine rund um die Uhr online</li><li>Wirkt hochwertig und schafft Vertrauen</li></ul></div>
     </div>
   </div>
 </section>
