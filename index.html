@@ -155,6 +155,19 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 .price p{color:var(--soft);margin-top:12px}
 .price-n{margin-top:20px;color:var(--soft);font-size:15px}
 
+/* Wunsch-Webseite */
+.wz{display:grid;gap:30px}
+.wq label{display:block;font-size:clamp(19px,1.7vw,22px);font-weight:600;color:var(--ink);margin-bottom:12px}
+.wq label span{font-size:13px;font-weight:600;color:var(--gold);margin-right:12px;vertical-align:.15em}
+.wq label small{font-size:13px;font-weight:500;color:var(--mute);margin-left:10px;white-space:nowrap}
+.wq textarea{min-height:150px;line-height:1.6}
+.brief h3{font-size:24px}
+.brief-t{margin:18px 0 0;padding:20px 0 4px;border-top:1px solid var(--hair);font-size:16px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.brief-t p{margin:0 0 14px}
+.brief-t .hi{font-family:'Instrument Serif',serif!important;font-style:italic;font-size:24px;color:var(--gold2)}
+.brief-t span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.brief-t i{font-style:normal;color:var(--mute)}
+#w-status{margin:12px 0 0}
 /* configurator */
 .cfg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,3vw,44px);align-items:start}
 .cfg-f{display:grid;gap:34px}
@@ -510,7 +523,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
   <div class="in">
     <a href="#top" aria-label="Zaninweb Startseite"><img class="logo" src="img/logo.png" alt="Zaninweb" width="117" height="44"></a>
     <nav aria-label="Hauptnavigation">
-      <a href="#arbeiten">Arbeiten</a><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#wunschseite">Wunschseite</a><a href="#faq">FAQ</a>
+      <a href="#arbeiten">Arbeiten</a><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="#wunschseite">Wunsch-Webseite</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn solid" href="#kontakt">Gespräch vereinbaren</a>
   </div>
@@ -652,7 +665,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
     <ol class="steps">
       <li><b>Kurzes Gespräch</b><p>Ich komme vorbei, wir sprechen darüber, was Ihre Webseite können soll.</p><small><span>Sie bekommen:</span> einen klaren Plan</small></li>
       <li><b>Ich baue die Seite</b><p>Meist steht innerhalb weniger Tage ein erster Entwurf.</p><small><span>Sie bekommen:</span> eine Vorschau</small></li>
-      <li><b>Gemeinsam anpassen</b><p>Sie schauen sich alles an, wir passen an, bis es passt.</p><small><span>Sie bekommen:</span> Ihre Wunschseite</small></li>
+      <li><b>Gemeinsam anpassen</b><p>Sie schauen sich alles an, wir passen an, bis es passt.</p><small><span>Sie bekommen:</span> Ihre Wunsch-Webseite</small></li>
       <li><b>Live &amp; erreichbar</b><p>Die Seite geht online. Für spätere Änderungen bin ich weiter für Sie da.</p><small><span>Sie bekommen:</span> Ihre Seite online</small></li>
     </ol>
   </div>
@@ -714,25 +727,19 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
 
 <section class="band" id="wunschseite">
   <div class="in">
-    <div class="sh"><h2>Stellen Sie Ihre Seite zusammen</h2><p>In zwei Minuten auswählen, was Ihre Webseite können soll, und die Auswahl direkt als Anfrage übernehmen.</p></div>
+    <div class="sh"><h2>Stellen Sie Ihre <em>Webseite</em> zusammen</h2><p>Schreiben Sie einfach in Ihren eigenen Worten, was Sie sich wünschen. Fachbegriffe brauchen Sie nicht, den Rest übernehme ich.</p></div>
     <div class="cfg">
-      <form class="cfg-f" id="cfg" style="border:0;padding:0;background:none" onsubmit="return false">
-        <fieldset><legend><span>1</span>Für welche Branche?</legend><div class="opts" id="o-br"></div></fieldset>
-        <fieldset><legend><span>2</span>Wie groß soll die Seite sein?</legend><div class="opts big" id="o-um"></div></fieldset>
-        <fieldset><legend><span>3</span>Was soll die Seite können?</legend><div class="opts" id="o-fe"></div></fieldset>
-        <fieldset><legend><span>4</span>Betreuung nach dem Livegang?</legend><div class="opts" id="o-ca"></div></fieldset>
+      <form class="wz" id="cfg" onsubmit="return false">
+        <div class="wq"><label for="w-biz"><span>1</span>Was für ein Geschäft haben Sie?</label><input id="w-biz" type="text" placeholder="z. B. Friseursalon in Köln" autocomplete="organization"></div>
+        <div class="wq"><label for="w-wish"><span>2</span>Was soll Ihre Webseite können?</label><textarea id="w-wish" rows="5" placeholder="z. B. Kunden sollen meine Preise sehen, Fotos vom Salon anschauen und direkt einen Termin anfragen können."></textarea></div>
+        <div class="wq"><label for="w-like"><span>3</span>Gibt es eine Webseite, die Ihnen gefällt? <small>freiwillig</small></label><input id="w-like" type="text" placeholder="z. B. ein Link oder einfach „schlicht und edel“"></div>
       </form>
-      <aside class="sum" aria-live="polite">
-        <h3>Ihre Wunschseite</h3>
-        <dl>
-          <div><dt>Branche</dt><dd id="s-br"></dd></div>
-          <div><dt>Umfang</dt><dd id="s-um"></dd></div>
-          <div><dt>Funktionen</dt><dd id="s-fe"></dd></div>
-          <div><dt>Betreuung</dt><dd id="s-ca"></dd></div>
-        </dl>
-        <div class="gauge"><div>Projektgröße <b id="g-l">Noch offen</b></div><s><i id="g-f"></i></s></div>
-        <p>Den Preis nenne ich Ihnen nach einem kurzen Gespräch. Er steht vor dem Start fest.</p>
-        <button class="btn solid" type="button" id="cfg-send">Mit diesen Wünschen anfragen</button>
+      <aside class="sum brief">
+        <h3>Ihre Nachricht an mich</h3>
+        <div class="brief-t" id="w-pre" aria-live="polite"></div>
+        <p>Ich lese jede Nachricht selbst und melde mich mit einem ehrlichen Vorschlag und einem festen Preis.</p>
+        <button class="btn solid" type="button" id="cfg-send">Weiter zur Anfrage</button>
+        <p class="fst" id="w-status" aria-live="polite"></p>
       </aside>
     </div>
   </div>
@@ -810,34 +817,19 @@ const demos=[
 let ti=0;
 if(!reduce){setInterval(()=>{if(document.hidden)return;ti=(ti+1)%2;const d=demos[ti];$('piece').dataset.t=ti;$('demo-url').textContent=d.url;$('demo-name').textContent=d.name;$('demo-sub').textContent=d.sub;$('demo-link').href=d.href;},4500);}
 
-/* configurator */
-const BR=['Friseur & Beauty','Gastronomie','Handwerk','Dienstleistung','Sonstiges'];
-const UM=[['Kompakt','Eine Seite mit allem Wichtigen'],['Standard','Mehrere Unterseiten, z. B. Leistungen, Über uns, Kontakt'],['Umfangreich','Viele Seiten mit eigenen Bereichen']];
-const FE=['Speisekarte / Preisliste','Bildergalerie','Kontaktformular','Online-Terminbuchung','Karte & Anfahrt','Bewertungen zeigen','Mehrere Sprachen','Blog / Neuigkeiten'];
-const CA=[['Ja, monatliche Betreuung','Ja, monatlich'],['Erstmal nicht','Erstmal nicht'],['Noch unsicher','Noch unsicher']];
-const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const opt=(type,name,val,label,small)=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}"><span>${esc(label)}${small?`<small>${esc(small)}</small>`:''}</span></label>`;
-$('o-br').innerHTML=BR.map(b=>opt('radio','br',b,b)).join('');
-$('o-um').innerHTML=UM.map((u,i)=>opt('radio','um',String(i+1),u[0],u[1])).join('');
-$('o-fe').innerHTML=FE.map(f=>opt('checkbox','fe',f,f)).join('');
-$('o-ca').innerHTML=CA.map(c=>opt('radio','ca',c[0],c[1])).join('');
-const cfg=$('cfg');
-const state=()=>{const v=n=>{const e=cfg.querySelector(`input[name="${n}"]:checked`);return e?e.value:''};return{br:v('br'),um:v('um'),fe:[...cfg.querySelectorAll('input[name="fe"]:checked')].map(e=>e.value),ca:v('ca')}};
-const setDD=(id,t)=>{const d=$(id);d.textContent=t||'Noch nicht gewählt';d.className=t?'':'e'};
-const update=()=>{
-  const s=state();
-  setDD('s-br',s.br);setDD('s-um',s.um?UM[s.um-1][0]:'');setDD('s-fe',s.fe.join(', '));setDD('s-ca',s.ca);
-  const any=s.br||s.um||s.fe.length||s.ca;
-  const score=(s.um?s.um*22:0)+s.fe.length*7+(s.ca.startsWith('Ja')?6:0);
-  const pct=any?Math.min(100,Math.max(8,score)):0;
-  $('g-f').style.width=pct+'%';
-  $('g-l').textContent=!any?'Noch offen':pct<40?'Klein':pct<70?'Mittel':'Groß';
-};
-cfg.addEventListener('change',update);update();
+/* Wunsch-Webseite */
+const wb=$('w-biz'),ww=$('w-wish'),wl=$('w-like');
+const wesc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const wline=(k,v,ph)=>`<p><span>${k}</span>${v?wesc(v):`<i>${ph}</i>`}</p>`;
+const wupd=()=>{const b=wb.value.trim(),w=ww.value.trim(),l=wl.value.trim();
+  $('w-pre').innerHTML='<p class="hi">Hallo,</p>'+wline('Mein Geschäft',b,'…')+wline('Meine Webseite soll',w,'…')+(l?wline('Gefällt mir',l,''):'');};
+[wb,ww,wl].forEach(e=>e.addEventListener('input',wupd));wupd();
 $('cfg-send').addEventListener('click',()=>{
-  const s=state();
-  $('f-msg').value=['Meine Wunschseite:','• Branche: '+(s.br||'noch offen'),'• Umfang: '+(s.um?UM[s.um-1][0]:'noch offen'),'• Funktionen: '+(s.fe.length?s.fe.join(', '):'noch offen'),'• Betreuung: '+(s.ca||'noch offen')].join('\n');
-  if(s.br&&!$('f-biz').value)$('f-biz').value=s.br;
+  const b=wb.value.trim(),w=ww.value.trim(),l=wl.value.trim();
+  if(!b&&!w){$('w-status').textContent='Schreiben Sie kurz, was für ein Geschäft Sie haben oder was Ihre Webseite können soll.';(b?ww:wb).focus();return;}
+  $('w-status').textContent='';
+  $('f-msg').value='Meine Wunsch-Webseite:\n'+(w||'noch offen')+(l?'\n\nGefällt mir: '+l:'');
+  if(b&&!$('f-biz').value)$('f-biz').value=b;
   $('anfrage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
   setTimeout(()=>$('f-name').focus({preventScroll:true}),reduce?0:600);
 });
