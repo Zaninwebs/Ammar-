@@ -202,7 +202,7 @@ legend span{font:600 13px 'Manrope',sans-serif;color:var(--gold)}
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:center}
 .plate{aspect-ratio:1;border:1px solid var(--line);padding:12px;background:var(--bg2)}
 .plate div{height:100%;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 30%,rgba(201,164,92,.16),transparent),#090807;border:1px solid var(--hair)}
-.plate img{width:72%;height:auto}
+.plate .zl{width:72%}.plate .zl img{width:100%;height:auto}
 .about blockquote{margin:0;font:500 clamp(26px,3.2vw,40px)/1.2 'Bodoni Moda',serif;text-wrap:balance}
 .about blockquote em{color:var(--gold2)}
 .about h2{font-size:22px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
@@ -622,14 +622,36 @@ body::after{content:"";position:fixed;inset:-50%;z-index:80;pointer-events:none;
   .svc>div .sv-img img{transition:transform 1.2s var(--ease),filter 1.2s var(--ease)}
   .svc>div.act .sv-img img{transform:scale(1.07);filter:saturate(1) contrast(1.05) brightness(1)}
   .svc>div.act .sv-img::after{inset:14px;border-color:rgba(230,207,150,.5)}
-  .work .proj .mat{transition:transform .15s linear;will-change:transform}
+  .work .proj .pm{transition:transform .2s linear}
   .work .proj.act{border-color:var(--line)}
   .work .proj.act .go{color:var(--gold2)}
 }
 @keyframes zwshine{0%,62%{left:-60%}85%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.btn.solid::after{animation:none}}
+
+/* Intro beim ersten Öffnen */
+.zi{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(45% 35% at 50% 46%,rgba(201,164,92,.16),transparent),#070605;cursor:pointer;transition:clip-path .9s cubic-bezier(.76,0,.24,1),opacity .9s ease;clip-path:inset(0 0 0 0)}
+.zi.zi-out{clip-path:inset(0 0 100% 0);pointer-events:none}
+.zi-in{width:min(70vw,460px);display:flex;flex-direction:column;align-items:center}
+.zl-in{width:100%;--zt:2.4s;--zd:.45s}
+.zl-in img{width:100%;height:auto;animation:ziup 1.2s cubic-bezier(.2,.7,.2,1) both}
+.zl-in .zl-sh,.zl-in .zl-st{animation-iteration-count:1}
+@keyframes ziup{from{opacity:0;transform:scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.zi-line{display:block;height:1px;width:0;margin:26px 0 16px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:ziline 1s cubic-bezier(.2,.7,.2,1) 1.3s forwards}
+@keyframes ziline{to{width:80%}}
+.zi-t{--ls:.32em;white-space:nowrap;font-size:clamp(11px,1.4vw,13px);font-weight:600;letter-spacing:var(--ls);text-transform:uppercase;color:var(--gold2);opacity:0;animation:zitxt .9s ease 1.6s forwards;text-align:center}
+@keyframes zitxt{from{opacity:0;letter-spacing:calc(var(--ls) + .18em)}to{opacity:1;letter-spacing:var(--ls)}}
+@media(max-width:520px){.zi-t{--ls:.16em;font-size:10px}}
+html.zi-on{overflow:hidden}
+html.zi-on .hero *{animation-play-state:paused!important}
 </style>
 
+<div class="zi" id="zi" aria-hidden="true"><div class="zi-in"><span class="zl zl-in"><img src="img/logo.png" alt="" width="620" height="233"><i class="zl-sh"></i><i class="zl-st"></i></span><span class="zi-line"></span><span class="zi-t">Websites, die Kunden gewinnen</span></div></div>
+<script>(function(){var z=document.getElementById('zi'),seen=false;try{seen=sessionStorage.getItem('zwi')==='1';sessionStorage.setItem('zwi','1')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){z.remove();return}
+var h=document.documentElement;h.classList.add('zi-on');
+var end=function(){if(!z.isConnected)return;h.classList.remove('zi-on');z.classList.add('zi-out');setTimeout(function(){z.remove()},900)};
+var t=setTimeout(end,2900);z.addEventListener('click',function(){clearTimeout(t);end()});})();</script>
 <header>
   <div class="in">
     <a href="#top" aria-label="Zaninweb Startseite"><span class="zl"><img class="logo" src="img/logo.png" alt="Zaninweb" width="117" height="44"><i class="zl-sh" aria-hidden="true"></i><i class="zl-st" aria-hidden="true"></i></span></a>
@@ -1056,10 +1078,10 @@ if(!fine){
   /* Handy: Leistungsbilder zoomen, wenn sie in der Mitte sind */
   const mid=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});
   document.querySelectorAll('.svc>div,.work .proj').forEach(el=>mid.observe(el));
-  /* Handy: Projekte neigen sich beim Scrollen dreidimensional */
-  const mats=[...document.querySelectorAll('.work .proj .mat')];let tk=false;
-  const tilt=()=>{tk=false;const H=innerHeight;mats.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const k=Math.max(-1,Math.min(1,((r.top+r.height/2)-H/2)/(H/2)));m.style.transform='perspective(800px) rotateX('+(k*9)+'deg) rotateY('+(k*-3)+'deg)'})};
-  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(tilt)}},{passive:true});tilt();
+  /* Handy: Vorschau-Handys schweben beim Scrollen leicht mit */
+  const pms=[...document.querySelectorAll('.work .pm')];let tk=false;
+  const flo=()=>{tk=false;const H=innerHeight;pms.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const k=Math.max(-1,Math.min(1,((r.top+r.height/2)-H/2)/(H/2)));m.style.transform='translate3d(0,'+(k*-10)+'px,0) rotate('+(k*-2.5)+'deg)'})};
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(flo)}},{passive:true});flo();
   /* Handy: leichte Parallaxe im Startbild */
   const pic=document.querySelector('.hbg picture');
   if(pic){pic.style.display='block';pic.style.height='100%';const par=()=>{const r=pic.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pic.style.transform='translate3d(0,'+((r.top+r.height/2-innerHeight/2)*-.06)+'px,0) scale(1.08)'};addEventListener('scroll',()=>requestAnimationFrame(par),{passive:true});par();}
