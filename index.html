@@ -666,7 +666,7 @@ html.zi-on .hero *{animation-play-state:paused!important}
 .roi-t h3 em{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-weight:400;color:var(--gold2)}
 .roi-t p{color:var(--soft);margin-top:14px;max-width:44ch}
 .roi-c label{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);margin-top:18px}
-.roi-c label:first-child{margin-top:0}
+.roi-c label:first-of-type{margin-top:0}
 .roi-c label b{color:var(--ink);font-weight:700;white-space:nowrap}
 .roi-c input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:0;height:4px;padding:0;margin:14px 0 4px;border:0;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--v,20%),rgba(243,238,227,.14) var(--v,20%));cursor:pointer}
 .roi-c input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold2);border:3px solid #120E06;box-shadow:0 0 0 1px var(--gold),0 4px 14px rgba(0,0,0,.5)}
@@ -680,6 +680,11 @@ html.zi-on .hero *{animation-play-state:paused!important}
 .pz b{display:block;font-size:17px;color:var(--ink)}
 .pz span{display:block;margin-top:6px;color:var(--soft);font-size:14.5px}
 @media(max-width:940px){.pk,.roi,.pz{grid-template-columns:minmax(0,1fr)}.pk-top{order:-1}}
+.roi-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px}
+.roi-b span{font-size:13.5px;color:var(--mute);margin-right:4px}
+.roi-b button{font:600 14px 'Inter',sans-serif;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.roi-b button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.1)}
+.roi-w{margin-top:10px;font-size:14px;color:var(--soft)}
 </style>
 
 <div class="zi" id="zi" aria-hidden="true"><div class="zi-in"><span class="zl zl-in"><img src="img/logo.png" alt="" width="620" height="233"><i class="zl-sh"></i><i class="zl-st"></i></span><span class="zi-line"></span><span class="zi-t">Websites, die Kunden gewinnen</span></div></div>
@@ -894,14 +899,17 @@ var t=setTimeout(end,2900);z.addEventListener('click',function(){clearTimeout(t)
         <div class="pk-f"><small>Festpreis nach kurzem Gespräch</small><a class="btn line" href="#kontakt" data-pk="Premium">Angebot anfragen</a></div></div>
     </div>
     <div class="roi">
-      <div class="roi-t"><span class="kick">Rechnen Sie selbst</span><h3>Was bringt Ihnen <em>eine Webseite?</em></h3><p>Eine gute Webseite ist keine Ausgabe, sondern eine Investition. Schieben Sie die Regler und sehen Sie, was schon wenige neue Kunden im Jahr ausmachen.</p></div>
+      <div class="roi-t"><span class="kick">Rechnen Sie selbst</span><h3>Was bringt Ihnen <em>eine Webseite?</em></h3><p>Eine gute Webseite ist keine Ausgabe, sondern eine Investition. Wählen Sie ein Beispiel oder schieben Sie die Regler und sehen Sie, was schon wenige neue Kunden ausmachen.</p></div>
       <div class="roi-c">
-        <label for="roi-n">Neue Kunden pro Monat über die Webseite <b id="roi-nv">3</b></label>
-        <input id="roi-n" type="range" min="1" max="20" step="1" value="3">
-        <label for="roi-u">Umsatz pro Kunde im Jahr <b id="roi-uv">300 €</b></label>
-        <input id="roi-u" type="range" min="50" max="2000" step="50" value="300">
-        <div class="roi-r"><small>Zusätzlicher Umsatz im Jahr, etwa</small><strong id="roi-r">10.800 €</strong></div>
-        <p class="roi-h">Beispielrechnung, zum Beispiel ein Stammkunde beim Friseur: 8 Besuche im Jahr mal 35 € sind rund 300 €. Ihr Ergebnis hängt von Ihrem Geschäft ab.</p>
+        <div class="roi-b" role="group" aria-label="Beispiel wählen"><span>Beispiel:</span><button type="button" data-r="4,35,6" class="on">Friseur</button><button type="button" data-r="10,30,3">Restaurant</button><button type="button" data-r="2,400,1">Handwerk</button></div>
+        <label for="roi-n">Neue Kunden pro Monat über die Webseite <b id="roi-nv">4</b></label>
+        <input id="roi-n" type="range" min="1" max="30" step="1" value="4">
+        <label for="roi-u">Ausgabe pro Besuch <b id="roi-uv">35 €</b></label>
+        <input id="roi-u" type="range" min="10" max="500" step="5" value="35">
+        <label for="roi-f">Besuche pro Kunde im Jahr <b id="roi-fv">6</b></label>
+        <input id="roi-f" type="range" min="1" max="12" step="1" value="6">
+        <div class="roi-r"><small>Diese neuen Kunden bringen Ihnen im Jahr etwa</small><strong id="roi-r">10.080 €</strong><p class="roi-w" id="roi-w"></p></div>
+        <p class="roi-h">Beispielwerte zum Ausprobieren. Ihr Ergebnis hängt von Ihrem Geschäft ab.</p>
       </div>
     </div>
     <div class="pz">
@@ -1157,11 +1165,17 @@ document.querySelectorAll('.work .proj').forEach(c=>{
 })();
 
 /* Preise: Rechner und Paket-Anfrage */
-(function(){const n=document.getElementById('roi-n'),u=document.getElementById('roi-u');if(!n)return;
-const fmt=v=>v.toLocaleString('de-DE')+' €';
+(function(){const n=document.getElementById('roi-n'),u=document.getElementById('roi-u'),f=document.getElementById('roi-f');if(!n)return;
+const fmt=v=>v.toLocaleString('de-DE')+'\u00a0€';
 const fill=i=>i.style.setProperty('--v',((i.value-i.min)/(i.max-i.min)*100)+'%');
-const calc=()=>{document.getElementById('roi-nv').textContent=n.value;document.getElementById('roi-uv').textContent=fmt(+u.value);document.getElementById('roi-r').textContent=fmt(n.value*12*u.value);fill(n);fill(u)};
-n.addEventListener('input',calc);u.addEventListener('input',calc);calc();
+const calc=()=>{const N=+n.value,U=+u.value,F=+f.value;
+  document.getElementById('roi-nv').textContent=N;document.getElementById('roi-uv').textContent=fmt(U);document.getElementById('roi-fv').textContent=F;
+  document.getElementById('roi-r').textContent=fmt(N*12*U*F);
+  document.getElementById('roi-w').textContent=N+' neue Kunden im Monat sind '+(N*12)+' im Jahr. Jeder kommt '+(F===1?'einmal':F+'-mal')+' und gibt '+fmt(U)+' aus.';
+  [n,u,f].forEach(fill)};
+[n,u,f].forEach(i=>i.addEventListener('input',()=>{document.querySelectorAll('.roi-b button').forEach(x=>x.classList.remove('on'));calc()}));
+document.querySelectorAll('.roi-b button').forEach(bt=>bt.addEventListener('click',()=>{const [a,b,c]=bt.dataset.r.split(',');n.value=a;u.value=b;f.value=c;document.querySelectorAll('.roi-b button').forEach(x=>x.classList.toggle('on',x===bt));calc()}));
+calc();
 document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('f-msg');if(m&&!m.value)m.value='Ich interessiere mich für das Paket „'+a.dataset.pk+'“.';}));})();
 </script>
 </body></html>
