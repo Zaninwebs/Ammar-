@@ -689,6 +689,18 @@ html.zi-on .hero *{animation-play-state:paused!important}
 .pz b{display:block;font-size:17px;color:var(--ink)}
 .pz span{display:block;margin-top:6px;color:var(--soft);font-size:14.5px}
 @media(max-width:940px){.pk,.roi,.pz{grid-template-columns:minmax(0,1fr)}.pk-top{order:-1}}
+
+.ck{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(560px,calc(100% - 24px));transform:translate(-50%,calc(100% + 40px));opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease);background:rgba(16,14,11,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:4px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:'Manrope',sans-serif;color:var(--ink)}
+.ck.show{transform:translate(-50%,0);opacity:1}
+.ck h3{margin:0 0 6px;font:600 15px 'Manrope',sans-serif;display:flex;align-items:center;gap:10px}
+.ck h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.ck p{margin:0;font-size:13.5px;line-height:1.6;color:var(--soft)}
+.ck-row{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.ck-row .btn{min-height:42px;padding:0 22px;font-size:14px}
+.ck-row a.ck-l{color:var(--gold2);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+@media(min-width:900px){.ck{left:24px;bottom:24px;width:420px;transform:translate(0,calc(100% + 40px))}.ck.show{transform:translate(0,0)}}
+@media(max-width:600px){.ck{padding:18px}.ck-row .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.ck{transition:none}}
 </style>
 
 </head><body>
@@ -1179,4 +1191,12 @@ const calc=()=>{const N=+n.value,U=W[+u.value];
 n.addEventListener('input',calc);u.addEventListener('input',calc);calc();
 document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('f-msg');if(m&&!m.value)m.value='Ich interessiere mich für das Paket „'+a.dataset.pk+'“.';}));})();
 </script>
+<div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Hinweis zu Cookies">
+<h3>Ihre Privatsphäre ist geschützt</h3>
+<p>Diese Webseite verwendet keine Tracking- oder Werbe-Cookies. Gespeichert wird nur, was für die Funktion nötig ist, zum Beispiel dieser Hinweis. Ihre Daten verlassen Ihr Gerät nicht.</p>
+<div class="ck-row"><button class="btn solid" type="button" id="ck-ok">Alles klar</button><a class="ck-l" href="datenschutz.html">Mehr erfahren</a></div>
+</div>
+<script>(function(){var c=document.getElementById('ck');if(!c)return;var k='zw-ck';try{if(localStorage.getItem(k)){c.remove();return}}catch(e){}
+var d=document.getElementById('zi')?3300:900;setTimeout(function(){c.classList.add('show')},d);
+document.getElementById('ck-ok').addEventListener('click',function(){try{localStorage.setItem(k,'1')}catch(e){}c.classList.remove('show');setTimeout(function(){c.remove()},700)})})();</script>
 </body></html>
