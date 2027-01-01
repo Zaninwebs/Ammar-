@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zaninweb.netlify.app/sitemap.xml
+Sitemap: https://zaninweb.de/sitemap.xml
